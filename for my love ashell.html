@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Note for You</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ffd1e6 0%, #ffe6f2 50%, #ffc2df 100%);
+      color: #6b1d45;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffb3d9;
+      border-radius: 28px;
+      padding: 34px 24px;
+      box-shadow: 0 14px 32px rgba(236, 72, 153, 0.22);
+      text-align: center;
+    }
+    .date {
+      display: inline-block;
+      background: #fce7f3;
+      color: #db2777;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 18px;
+      color: #be185d;
+    }
+    .quote {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: #831843;
+      background: #fdf2f8;
+      border: 1px dashed #f472b6;
+      padding: 24px 20px;
+      border-radius: 18px;
+      margin: 0;
+    }
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #ec4899;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="date" id="tanggal"></div>
+    <h1>Hai, shell sayang 🎀✨</h1>
+    <p class="quote" id="pesan-harian"></p>
+    <div class="footer-note">Come back tomorrow for a new note 🩷</div>
+  </div>
+
+  <script>
+    const daftarPesan = [
+      // Hari 1 - Kamis, 24 Des 2026
+      "Hai, shell sayang! Gimana hari kamu sejauh ini? Hopefully everything went smoothly ya. Kalau nanti mulai terasa capek setelah aktivitas seharian, jangan lupa istirahat sebentar dan makan tepat waktu. I made this little pink space just to remind you that you are always loved.",
+
+      // Hari 2 - Jumat, 25 Des 2026
+      "Semoga hari ini semesta baik banget sama kamu, ngasih kamu ketenangan, makanan enak, dan alasan-alasan kecil buat ketawa. You deserve nothing less than pure happiness today and every day after, kesayanganku.",
+
+      // Hari 3 - Sabtu, 26 Des 2026
+      "Happy weekend, cantik! Lagi ngapain pun kamu pas buka catatan ini, I hope you're having a peaceful and cozy day. Kalau hari ini lagi banyak hal yang bikin pikiran kamu penuh atau atau capek, please don't be too hard on yourself. Aku selalu ada di sini buat dengerin semua cerita kamu.",
+
+      // Hari 4 - Minggu, 27 Des 2026
+      "You are my favorite notification, my favorite distraction, and my favorite person. Rasanya sesibuk apa pun aku di luar sana, pikiran dan hati aku ujung-ujungnya selalu balik lagi ke kamu, sayang.",
+
+      // Hari 5 - Senin, 28 Des 2026
+      "Semangat mulai minggu yang baru ya, kesayangan aku! Semoga hari ini semuanya dilancarkan dan kamu dikelilingi hal-hal baik. No matter how busy our days get, you are always on my mind and in my prayers.",
+
+      // Hari 6 - Selasa, 29 Des 2026
+      "Kamu hebat banget udah bertahan, berjuang, dan ngelakuin yang terbaik sampai detik ini. Sometimes you forget how amazing you are, jadi biar aku yang ingetin lewat tulisan ini: I'm always so proud of you, sayang!",
+
+      // Hari 7 - Rabu, 30 Des 2026
+      "Kalau suatu hari kamu ngerasa kurang percaya diri atau ragu sama diri sendiri, coba liat diri kamu lewat mata aku. To me, you are kind, thoughtful, charming, and completely irreplaceable.",
+
+      // Hari 8 - Kamis, 31 Des 2026 (Malam Tahun Baru)
+      "Nggak kerasa hari ini sudah di penghujung tahun, thank you for being the best part of my 2026 and making everything feel so much brighter. Mengenal dan menyayangi kamu adalah hal terbaik yang terjadi di tahun ini.",
+
+      // Hari 9 - Jumat, 1 Jan 2027 (Tahun Baru)
+      "Happy New Year, shell sayang! 🎆 Semoga di tahun yang baru ini semua doa dan keinginan baik kamu tercapai. If I could choose again in this new year and every lifetime, I would still choose you in every universe.",
+
+      // Hari 10 - Sabtu, 2 Jan 2027
+      "Di awal tahun yang baru ini, aku cuma mau bilang terima kasih karena cara kamu perhatian dan bikin aku nyaman itu selalu terasa spesial. I hope today brings you lots of little surprises that make you smile.",
+
+      // Hari 11 - Minggu, 3 Jan 2027
+      "Apa pun yang lagi kamu kerjain atau rencanain ke depannya, aku selalu dukung penuh dari sini. Keep shining in your own sweet way, cantik. Watching you happy will always be my favorite thing.",
+
+      // Hari 12 - Senin, 4 Jan 2027
+      "Just in case nobody told you today: you are doing amazing, your feelings are valid, and you deserve all the gentle love this world has to offer. Jangan pernah ngerasa sendirian ya, sayang",
+      
+      // Hari 13 - Selasa, 5 Jan 2027
+      "Aku paling suka tiap kita lagi ngobrol random sampai lupa waktu. Even the simplest topics feel so much more fun when I'm talking to you, sayang. Kamu beneran punya cara sendiri buat bikin suasana jadi hidup.",
+
+      // Hari 14 - Rabu, 6 Jan 2027
+      "Sudah dua minggu catatan kecil ini nemenin hari-hari kamu, dan rasa sayang aku ke kamu nggak pernah berkurang sedikit pun. May little things today make you smile to yourself, just like I always do whenever I read our chats. I love you, sayang!"
+    ];
+
+    const hariIni = new Date();
+    const opsiTanggal = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    document.getElementById('tanggal').innerText = hariIni.toLocaleDateString('id-ID', opsiTanggal);
+
+    const tanggalMulai = new Date(2026, 11, 24);
+    const mulaiTengahMalam = new Date(tanggalMulai.getFullYear(), tanggalMulai.getMonth(), tanggalMulai.getDate());
+    const sekarangTengahMalam = new Date(hariIni.getFullYear(), hariIni.getMonth(), hariIni.getDate());
+
+    const selisihHari = Math.floor((sekarangTengahMalam - mulaiTengahMalam) / (1000 * 60 * 60 * 24));
+    const indeksPesan = Math.max(0, selisihHari) % daftarPesan.length;
+
+    document.getElementById('pesan-harian').innerText = `"${daftarPesan[indeksPesan]}"`;
+  </script>
+</body>
+</html>
+
+
+
